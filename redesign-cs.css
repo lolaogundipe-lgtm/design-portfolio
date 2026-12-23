@@ -60,6 +60,15 @@ body.rd-cs .cs-page-sub {
   max-width: 40em;
 }
 body.rd-cs .cs-page-header.cs-wide-copy .cs-page-sub { max-width: 44em; }
+/* Headers with a device image on the right: keep the copy clear of it.
+   Pages with a wider image set --cs-device-space. */
+@media (min-width: 901px) {
+  body.rd-cs .cs-page-header--device { padding-right: var(--cs-device-space, 408px); }
+  body.rd-cs .cs-page-header--device.cs-wide-copy .cs-page-title {
+    font-size: clamp(48px, 5.6vw, 96px);
+    text-wrap: balance;
+  }
+}
 body.rd-cs .cs-hero-image {
   max-width: none;
   max-height: none;
