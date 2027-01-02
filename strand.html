@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Strand — Lola Ogundipe</title>
+<meta name="description" content="How I designed, built and shipped Strand, a hair care app that logs a wash day in one tap. Try it, then see the brand, the engineering and the AI workflow.">
+<link rel="canonical" href="https://design-portfolio-tau-blush.vercel.app/strand.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lola Ogundipe">
+<meta property="og:title" content="Strand: designing, building and shipping a hair care companion">
+<meta property="og:description" content="How I designed, built and shipped Strand, a hair care app that logs a wash day in one tap. Try it, then see the brand, the engineering and the AI workflow.">
+<meta property="og:url" content="https://design-portfolio-tau-blush.vercel.app/strand.html">
+<meta property="og:image" content="https://design-portfolio-tau-blush.vercel.app/images/strand/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Strand wordmark beside the app’s log screen, with its chrome Tap to log coin.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital,wght@0,400;1,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Silkscreen&display=swap" rel="stylesheet">
@@ -13,6 +25,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="redesign.css?v=14">
 <link rel="stylesheet" href="redesign-cs.css?v=3">
+<link rel="preload" href="fonts/strand/barlow-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="strand-case.css?v=4">
 </head>
 <body class="rd rd-cs">
 
@@ -40,208 +54,416 @@
   <button type="button" class="rd-burger" id="rdBurger" aria-label="Open menu" aria-expanded="false" aria-controls="rdMenu"><span></span><span></span></button>
 </header>
 
-<!-- PAGE HEADER -->
-<header class="cs-page-header cs-wide-copy">
-  <a href="work.html" class="cs-back-link">← Back to work</a>
-  <div class="cs-eyebrow">Play · 0 → 1 · Solo build · Web PWA + iOS</div>
-  <h1 class="cs-page-title">Designing and shipping a hair care tracker with AI</h1>
-  <p class="cs-page-sub">Independently designed, built, and shipped a public TestFlight beta using Claude Code and Cursor, helping people track wash days, understand their routines, and build consistent habits.</p>
-  <div class="cs-header-actions">
-    <a href="https://strand-hair.vercel.app/" class="btn-solid" target="_blank" rel="noopener noreferrer">Open live app →</a>
-  </div>
-  <div class="cs-phones">
-    <div class="cs-media cs-media--device cs-media--cutout">
-      <img src="images/strand-onboarding-01.png" alt="Strand splash: Hair care deserves a system">
+<main class="sx" id="main">
+
+<!-- 1 · HERO + TRY STRAND -->
+<section class="sx-hero sx-theme" data-theme="dark" id="sxHero" aria-labelledby="sx-title">
+  <div class="sx-wrap sx-hero-grid">
+    <div class="sx-intro">
+      <a href="work.html" class="sx-back">← Back to work</a>
+      <svg class="sx-wordmark" role="img" aria-label="Strand" viewBox="0 -700 5767 700" fill="currentColor"><g transform="scale(1,-1)"><path d="M47 187V216Q47 226 57 226H130Q140 226 140 216V192Q140 141 184.0 108.0Q228 75 305 75Q374 75 409.0 104.0Q444 133 444 180Q444 211 426.0 233.0Q408 255 373.5 273.5Q339 292 273 318Q200 346 157.5 369.0Q115 392 87.0 429.5Q59 467 59 524Q59 610 120.5 659.0Q182 708 287 708Q361 708 417.0 683.0Q473 658 503.5 613.0Q534 568 534 509V489Q534 479 524 479H449Q439 479 439 489V504Q439 556 397.5 590.5Q356 625 283 625Q221 625 187.0 599.5Q153 574 153 526Q153 493 170.0 472.0Q187 451 220.5 434.5Q254 418 323 392Q394 364 438.0 340.5Q482 317 511.0 278.5Q540 240 540 183Q540 95 475.5 43.5Q411 -8 298 -8Q221 -8 164.5 16.0Q108 40 77.5 84.0Q47 128 47 187Z M1545.0 690V626Q1545.0 616 1535.0 616H1343.0Q1339.0 616 1339.0 612V10Q1339.0 0 1329.0 0H1253.0Q1243.0 0 1243.0 10V612Q1243.0 616 1239.0 616H1056.0Q1046.0 616 1046.0 626V690Q1046.0 700 1056.0 700H1535.0Q1545.0 700 1545.0 690Z M2472.0 7 2332.0 306Q2331.0 309 2328.0 309H2184.0Q2180.0 309 2180.0 305V10Q2180.0 0 2170.0 0H2094.0Q2084.0 0 2084.0 10V690Q2084.0 700 2094.0 700H2363.0Q2423.0 700 2468.5 675.0Q2514.0 650 2539.0 605.0Q2564.0 560 2564.0 501Q2564.0 431 2527.5 382.5Q2491.0 334 2426.0 317Q2422.0 315 2424.0 312L2569.0 12Q2570.0 10 2570.0 7Q2570.0 0 2562.0 0H2483.0Q2475.0 0 2472.0 7ZM2180.0 613V389Q2180.0 385 2184.0 385H2351.0Q2404.0 385 2436.0 416.5Q2468.0 448 2468.0 500Q2468.0 553 2436.0 585.0Q2404.0 617 2351.0 617H2184.0Q2180.0 617 2180.0 613Z M3388.642857142857 692 3602.642857142857 11 3603.642857142857 7Q3603.642857142857 0 3594.642857142857 0H3513.642857142857Q3504.642857142857 0 3501.642857142857 8L3336.642857142857 561Q3335.642857142857 563 3333.642857142857 563.0Q3331.642857142857 563 3330.642857142857 561L3165.642857142857 8Q3162.642857142857 0 3154.642857142857 0H3075.642857142857Q3064.642857142857 0 3067.642857142857 11L3283.642857142857 692Q3286.642857142857 700 3295.642857142857 700H3376.642857142857Q3385.642857142857 700 3388.642857142857 692Z M4560.0 700H4636.0Q4646.0 700 4646.0 690V10Q4646.0 0 4636.0 0H4563.0Q4556.0 0 4551.0 7L4238.0 518Q4237.0 521 4235.0 520.5Q4233.0 520 4233.0 517L4234.0 10Q4234.0 0 4224.0 0H4148.0Q4138.0 0 4138.0 10V690Q4138.0 700 4148.0 700H4222.0Q4229.0 700 4234.0 693L4546.0 182Q4547.0 179 4549.0 179.5Q4551.0 180 4551.0 183L4550.0 690Q4550.0 700 4560.0 700Z M5231.0 10V690Q5231.0 700 5241.0 700H5483.0Q5587.0 700 5649.0 645.5Q5711.0 591 5711.0 500V200Q5711.0 109 5649.0 54.5Q5587.0 0 5483.0 0H5241.0Q5231.0 0 5231.0 10ZM5331.0 83H5487.0Q5545.0 83 5579.5 118.5Q5614.0 154 5615.0 214V486Q5615.0 546 5580.5 581.5Q5546.0 617 5487.0 617H5331.0Q5327.0 617 5327.0 613V87Q5327.0 83 5331.0 83Z"/></g></svg>
+      <h1 id="sx-title">Designing, building and shipping a personal hair care companion</h1>
+      <p class="sx-lead">Strand remembers your hair routine, so logging a wash day takes one tap. I designed it, built it with AI coding tools, and shipped it as a public iOS beta.</p>
+      <div class="sx-actions">
+        <a class="sx-btn sx-btn--primary" href="https://testflight.apple.com/join/E9E2QF3u" target="_blank" rel="noopener noreferrer">Join on TestFlight <span aria-hidden="true">↗</span></a>
+        <a class="sx-btn" href="https://strand-hair.vercel.app/" target="_blank" rel="noopener noreferrer">Open the web app <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    <div class="cs-media cs-media--device cs-media--cutout">
-      <img src="images/strand-onboarding-02.png" alt="Strand onboarding: Everything in one place">
-    </div>
-    <div class="cs-media cs-media--device cs-media--cutout">
-      <img src="images/strand-onboarding-03.png" alt="Strand onboarding: Ready to start tracking">
-    </div>
-  </div>
-</header>
 
-<!-- CASE STUDY BODY -->
-<section class="cs-page cs-wide-copy">
-  <div class="cs-grid">
+    <div class="sx-demo" id="sxDemo" role="group" aria-label="Try Strand: log a wash day">
+      <div class="dv"><div class="dv-body">
+        <div class="dv-screen sx-screen">
+          <div class="ap-status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 62 13"><path d="M0 9h3v4H0zM4.6 6.5h3V13h-3zM9.2 3.5h3V13h-3zM13.800 0h3v13h-3zM29.500 2.600c2.300 0 4.400.9 6 2.400l1.200-1.300A10.500 10.500 0 0 0 29.500.8c-2.800 0-5.300 1.100-7.200 2.900L23.500 5a8.700 8.700 0 0 1 6-2.400zm0 4.200c1.200 0 2.300.5 3.100 1.200l1.300-1.300a6.300 6.300 0 0 0-8.800 0L26.400 8c.8-.7 1.900-1.200 3.100-1.200zm0 3.300c-.7 0-1.300.3-1.700.7l1.700 1.700 1.700-1.700c-.4-.4-1-.7-1.700-.7z"/><rect x="41.500" y=".5" width="18" height="12" rx="3.500" style="fill:none;stroke:currentColor;stroke-width:1" opacity=".5"/><rect x="43" y="2" width="15" height="9" rx="2.200"/><path d="M60.500 4.500c1 .3 1.500 1 1.500 2s-.5 1.700-1.500 2z" opacity=".5"/></svg></div>
 
-    <aside class="cs-sticky">
-      <div class="cs-title reveal">At a glance</div>
-      <div class="cs-meta-strip reveal">
-        <div class="cs-meta-row"><span class="label">Built by</span><span class="value">Oyinlola Ogundipe</span></div>
-        <div class="cs-meta-row"><span class="label">Role</span><span class="value">Founder · Designer · Builder</span></div>
-        <div class="cs-meta-row"><span class="label">Timeline</span><span class="value">Apr 2026 – Present</span></div>
-        <div class="cs-meta-row"><span class="label">Platform</span><span class="value">Web PWA + iOS</span></div>
-        <div class="cs-meta-row"><span class="label">Build tools</span><span class="value">Claude Code · Cursor</span></div>
-      </div>
-      <div class="cs-impact-callout reveal">
-        <strong>0 → 1</strong>
-        Idea to shipped product: accounts, database, analytics, and a native app.
-      </div>
-      <div class="cs-impact-callout reveal" style="margin-top:12px; border-color: rgba(94,122,106,0.3); background: rgba(94,122,106,0.08); color: #5e7a6a;">
-        <strong>~80</strong>
-        Commits. One founder. One person on the team.
-      </div>
-      <a href="https://strand-hair.vercel.app/" class="btn-solid cs-live-cta reveal" target="_blank" rel="noopener noreferrer">Open live app →</a>
-    </aside>
-
-    <div class="cs-sections">
-
-      <div class="cs-section">
-        <div class="cs-section-num">01 · The idea</div>
-        <div class="cs-section-title">Hair care deserves a system</div>
-        <div class="cs-section-body">
-          Hair care routines are easy to start and easy to lose track of: which products worked, how long wash day actually took, whether a habit stuck. <strong>Strand</strong> is a lightweight tracker for exactly that: wash-day logs, a routine timer built from reusable steps, product usage (including barcode scanning), hair-growth progress, and daily habits, all in one place, with the history to show what's actually working.
-        </div>
-        <div class="cs-tag-row">
-          <span>Wash-day logging</span>
-          <span>Routine &amp; step builder</span>
-          <span>Barcode product scan</span>
-          <span>Growth &amp; habit tracking</span>
-          <span>Guided onboarding</span>
-          <span>Push notifications</span>
-        </div>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-num">02 · Building with AI</div>
-        <div class="cs-section-title">From empty repo to full product</div>
-        <div class="cs-section-body">
-          Strand was built end-to-end by one person, with AI tools standing in for the roles a small startup team would normally fill: engineer, designer, and QA. Every layer of the stack (UI, backend schema, auth, analytics, native packaging) was built through an AI-assisted workflow rather than a traditional team.
-        </div>
-        <div class="cs-ai-grid">
-          <article class="cs-ai-card is-hot">
-            <div class="cs-ai-name">Claude Code</div>
-            <p class="cs-ai-body">The primary build engine. Used to write and ship full features directly in the codebase: the routine/step picker, Mixpanel event instrumentation, the password-reset flow, and a rebuild of the product barcode-scan lookup into a self-healing, cache-first chain when the original flow proved flaky.</p>
-          </article>
-          <article class="cs-ai-card">
-            <div class="cs-ai-name">Cursor</div>
-            <p class="cs-ai-body">In-editor AI pairing for faster iteration on the single-page app (index.html), used alongside Claude Code for quick fixes and inline changes during active development sessions.</p>
-          </article>
-          <article class="cs-ai-card">
-            <div class="cs-ai-name">Figma (MCP-driven design)</div>
-            <p class="cs-ai-body">Onboarding and splash screens were generated and iterated on directly through an AI-driven Figma workflow, producing the dark, editorial look carried through the whole app, with no separate design tool hand-off required.</p>
-          </article>
-          <article class="cs-ai-card is-hot">
-            <div class="cs-ai-name">Supabase MCP</div>
-            <p class="cs-ai-body">Database schema and migrations (onboarding tooltip state, push notification subscriptions) were authored and applied directly from the AI agent against the live Postgres backend, skipping a manual admin-console workflow entirely.</p>
-          </article>
-        </div>
-        <blockquote class="pull-quote">
-          “The bottleneck was never ‘can this be built.’ It was staying decisive enough to keep briefing the AI clearly. Once that clicked, a single founder could carry frontend, backend, analytics, and a native app release at the same time.”
-          <cite>On building Strand solo</cite>
-        </blockquote>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-num">03 · How it shipped</div>
-        <div class="cs-section-title">Four months, one loop</div>
-        <div class="cs-iters">
-          <ol class="cs-iter-list">
-            <li>
-              <div>
-                <div class="cs-iter-num">Apr<span>2026</span></div>
+          <div class="ap-view" id="apLog">
+            <div class="ap-topbar">
+              <button type="button" class="ap-icon" data-app aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              <h2 class="ap-bartitle">Log wash day</h2>
+              <span class="ap-bardate" id="apDate">Today</span>
+            </div>
+            <div class="ap-chips" role="group" aria-label="Wash date">
+              <button type="button" class="ap-chip is-on" data-back="0" aria-pressed="true">Today</button>
+              <button type="button" class="ap-chip" data-back="1" aria-pressed="false">Yesterday</button>
+              <button type="button" class="ap-chip" data-back="2" aria-pressed="false">2 days ago</button>
+              <button type="button" class="ap-chip" id="apOther" aria-pressed="false" aria-haspopup="dialog">Other</button>
+            </div>
+            <div class="ap-card">
+              <h3 class="ap-label2">Your usual routine</h3>
+              <button type="button" class="ap-small ap-change" id="apChange" aria-expanded="false" aria-controls="apRoutines">Change</button>
+              <p class="ap-headline" id="apRoutineName">Sunday reset</p>
+              <p class="ap-foot" id="apRoutineMeta">2 steps · 3 products</p>
+              <div id="apRoutines" hidden>
+                <p class="ap-label ap-gap">Routines</p>
+                <div class="ap-chips" role="group" aria-label="Routines">
+                  <button type="button" class="ap-chip is-on" data-routine="0" aria-pressed="true">Sunday reset</button>
+                  <button type="button" class="ap-chip" data-routine="1" aria-pressed="false">Protein day</button>
+                </div>
               </div>
-              <div class="cs-iter-meta">
-                <h3>First commit, live on Vercel</h3>
-                <p>Core wash-day tracker, routine timer, and onboarding tooltips built and pushed live.</p>
+              <p class="ap-foot ap-gap" id="apTimeLabel">Total time</p>
+              <div class="ap-time">
+                <button type="button" class="ap-step" data-step="-1" aria-label="Less time">−</button>
+                <span id="apTime" role="status">About 40 min</span>
+                <button type="button" class="ap-step" data-step="1" aria-label="More time">+</button>
               </div>
-            </li>
-            <li>
-              <div>
-                <div class="cs-iter-num">May–Jun<span>2026</span></div>
-              </div>
-              <div class="cs-iter-meta">
-                <h3>Onboarding, push, quick-add</h3>
-                <p>Guided onboarding tour rebuilt (Next-driven, not just “Got it”), push notifications enabled for existing users, and a quick-add step library shipped so wash-day logging stopped requiring free-typed steps every time.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <div class="cs-iter-num">Jul<span>2026</span></div>
-              </div>
-              <div class="cs-iter-meta">
-                <h3>Native iOS + barcode scan</h3>
-                <p>Native iOS app wired up via Capacitor, with on-device barcode scanning for product lookups. Figma-driven onboarding screens refreshed.</p>
-              </div>
-            </li>
-            <li>
-              <div>
-                <div class="cs-iter-num">Aug<span>2026</span></div>
-              </div>
-              <div class="cs-iter-meta">
-                <h3>Analytics, auth, self-healing scan</h3>
-                <p>Mixpanel instrumented across the full measurement plan (funnels + dashboards), Vercel Analytics added, password-reset auth flow shipped, product-scan lookup rebuilt as a self-healing cache-first chain, and a web-camera barcode fallback added so scanning works off iOS too.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="cs-section">
-        <div class="cs-section-num">04 · What shipped</div>
-        <div class="cs-section-title">A product, not a prototype</div>
-        <div class="cs-ship-grid">
-          <ul class="cs-shipped">
-            <li>
-              <strong>Wash-day logging</strong>
-              Routines built from reusable, timed steps with a duration ring.
-            </li>
-            <li>
-              <strong>Product tracking</strong>
-              Barcode scan (native + web fallback) with a cache-first lookup chain.
-            </li>
-            <li>
-              <strong>Growth &amp; habits</strong>
-              Progress photos and daily-habit tracking.
-            </li>
-            <li>
-              <strong>Guided onboarding</strong>
-              First-time-only, Next-driven tour.
-            </li>
-            <li>
-              <strong>Auth</strong>
-              Accounts with a working password-reset flow.
-            </li>
-            <li>
-              <strong>Push notifications</strong>
-              Opt-in for new and existing users.
-            </li>
-            <li>
-              <strong>Analytics</strong>
-              Mixpanel funnels/dashboards + Vercel Analytics.
-            </li>
-            <li>
-              <strong>Native app</strong>
-              iOS build via Capacitor from the same codebase.
-            </li>
-          </ul>
-          <div class="cs-stack">
-            <div class="cs-stack-title">Stack</div>
-            <div class="cs-meta-row"><span class="label">Frontend</span><span class="value">Single-page PWA (vanilla JS)</span></div>
-            <div class="cs-meta-row"><span class="label">Backend</span><span class="value">Supabase (Postgres + Auth)</span></div>
-            <div class="cs-meta-row"><span class="label">Native</span><span class="value">Capacitor (iOS)</span></div>
-            <div class="cs-meta-row"><span class="label">Scanning</span><span class="value">ML Kit + ZXing web fallback</span></div>
-            <div class="cs-meta-row"><span class="label">Analytics</span><span class="value">Mixpanel + Vercel Analytics</span></div>
-            <div class="cs-meta-row"><span class="label">Hosting</span><span class="value">Vercel</span></div>
-            <div class="cs-meta-row"><span class="label">Design</span><span class="value">Figma (AI-generated screens)</span></div>
-            <div class="cs-meta-row"><span class="label">Build tools</span><span class="value">Claude Code, Cursor</span></div>
+            </div>
+            <div class="ap-coinwrap">
+              <button type="button" class="ap-coin" id="apCoin" aria-label="Log wash day with your usual routine">
+                <span class="ap-disc"><span class="ap-coin-t">Tap</span><span class="ap-coin-s">to log</span></span>
+              </button>
+            </div>
+            <p class="ap-note">One tap logs your usual routine. Details can wait.</p>
+            <button type="button" class="ap-btn2" data-app>Add details first</button>
           </div>
-        </div>
-      </div>
 
-      <div class="cs-section">
-        <div class="cs-section-num">05 · Why it matters</div>
-        <div class="cs-section-title">One person, a full stack</div>
-        <div class="cs-section-body">
-          Strand shows what a non-engineer-led, one-person team can now ship: a real multi-platform product with auth, a live database, analytics, and a native app, not a prototype. AI tools collapsed the roles that used to require a team into a single, fast build loop.
-        </div>
-      </div>
+          <div class="ap-view ap-saved" id="apSaved" hidden>
+            <svg class="ap-savedcoin" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><defs><linearGradient id="apChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".32" stop-color="#8C8C8C"/><stop offset=".52" stop-color="#F0F0F0"/><stop offset=".78" stop-color="#7A7A7A"/><stop offset="1" stop-color="#D8D8D8"/></linearGradient></defs><circle class="ap-ring" cx="120" cy="120" r="110" fill="none" stroke="#2F4BFF" stroke-width="4" pathLength="1" transform="rotate(-90 120 120)"/><circle cx="120" cy="120" r="90" fill="url(#apChrome)"/><path class="ap-tick" d="M86 122l22 22 46-48" fill="none" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+            <p class="ap-label ap-blue">Wash day saved</p>
+            <h2 class="ap-title1" id="apSavedTitle" tabindex="-1">7 wash days in a row</h2>
+            <p class="ap-callout" id="apNext">Your next wash day is in about 14 days.</p>
+            <div class="ap-card">
+              <div class="ap-cardhead"><h3 class="ap-label2">Wash day streak</h3><span class="ap-label ap-blue">7 wash days</span></div>
+              <div class="ap-segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <button type="button" class="ap-btn2" data-app><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="4"/></svg> Add a progress photo</button>
+            <div class="ap-undo" id="apUndoRow"><span>Logged by mistake?</span><button type="button" class="ap-small" id="apUndo" aria-label="Undo: delete this wash day">Undo</button></div>
+            <div class="ap-card">
+              <h3 class="ap-label2" id="apRateLabel">How did it go? Optional</h3>
+              <div class="ap-chips" role="group" aria-labelledby="apRateLabel">
+                <button type="button" class="ap-chip" data-rate aria-pressed="false">Good</button>
+                <button type="button" class="ap-chip" data-rate aria-pressed="false">Okay</button>
+                <button type="button" class="ap-chip" data-rate aria-pressed="false">Not great</button>
+              </div>
+            </div>
+          </div>
 
+          <div class="ap-nav" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8h-5v-5H9v5H4z"/></svg>Home</span>
+            <span><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Habits</span>
+            <span class="is-on"><b><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b>Log</span>
+            <span><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Progress</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c1.5-4 4.5-5 8-5s6.5 1 8 5"/></svg>Profile</span>
+          </div>
+
+          <div class="ap-scrim" id="apScrim" hidden>
+            <div class="ap-sheet" role="dialog" aria-label="Select date" id="apSheet">
+              <div class="ap-sheethead"><h2>Select date</h2><button type="button" class="ap-x" id="apSheetClose" aria-label="Close date picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+              <p class="ap-foot">Since your last wash day</p>
+              <div class="ap-days" id="apDays"></div>
+            </div>
+          </div>
+          <p class="ap-toast" id="apToast" role="status"></p>
+        </div>
+      </div></div>
+
+      <div class="sx-demo-bar">
+        <div class="sx-seg" role="group" aria-label="Demo theme">
+          <button type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+        </div>
+        <button type="button" class="sx-textbtn" id="sxReset">Reset</button>
+      </div>
+      <p class="sx-result" id="sxResult" role="status"></p>
+      <p class="sx-fine">A working rebuild of Strand's log screen with sample data. Nothing is saved or sent.</p>
+      <noscript><p class="sx-fine">The demo needs JavaScript. The rest of this page doesn't.</p></noscript>
+    </div>
+
+    <dl class="sx-facts">
+      <div><dt>Role</dt><dd>Design, product and build, solo</dd></div>
+      <div><dt>Timeline</dt><dd>April 2026 to now</dd></div>
+      <div><dt>Status</dt><dd>Public TestFlight beta, version 1.1. Not on the App Store yet.</dd></div>
+      <div><dt>Built with</dt><dd>JavaScript, Supabase, Capacitor, Claude Code, Cursor</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 2 · WASH DAY IS A SYSTEM -->
+<section class="sx-band sx-bone" aria-labelledby="sx-system">
+  <div class="sx-wrap">
+    <h2 id="sx-system">Wash day is a system</h2>
+    <div class="sx-cols">
+      <div class="sx-copy">
+        <p>Strand started with my own wash days. A wash day is a set of products, in an order, for a length of time, with a gap before the next one. Most of it repeats.</p>
+        <p>So the app shouldn't ask for all of it, every time. My bet is that if Strand remembers the routine, you only have to tell it that wash day happened.</p>
+        <p>It's for anyone whose hair runs on a routine, including the weeks in a protective style when there is no wash day at all.</p>
+      </div>
+      <div class="sx-ledger">
+        <dl>
+          <dt class="sx-ledger-h">What Strand remembers</dt>
+          <dd><span>Routine</span><span>Sunday reset</span></dd>
+          <dd><span>Products</span><span>Shampoo, conditioner, leave-in</span></dd>
+          <dd><span>Steps</span><span>Wash, style</span></dd>
+          <dd><span>Time</span><span>About 40 min</span></dd>
+          <dd><span>Usual gap</span><span>14 days</span></dd>
+        </dl>
+        <dl>
+          <dt class="sx-ledger-h">What you tell it</dt>
+          <dd class="sx-ledger-big">Today</dd>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- 3 · FROM PROTOTYPE TO PRODUCT -->
+<section class="sx-band sx-ink" aria-labelledby="sx-evolution">
+  <div class="sx-wrap">
+    <h2 id="sx-evolution">From prototype to product</h2>
+    <p class="sx-big">The first version looked vibe coded, because it was. By December the product had outgrown it.</p>
+    <div class="sx-seg sx-js-only" role="group" aria-label="Screen to compare" id="evPick">
+      <button type="button" data-ev="home" aria-pressed="false">Home</button>
+      <button type="button" data-ev="log" aria-pressed="true">Log</button>
+      <button type="button" data-ev="progress" aria-pressed="false">Progress</button>
+    </div>
+  </div>
+  <div class="sx-strip" id="evStrip" role="region" aria-label="The same screen in April, October and now" tabindex="0">
+    <figure>
+      <div class="dv"><div class="dv-body"><div class="dv-screen"><img src="images/strand/april-log.webp" width="720" height="1566" loading="lazy" decoding="async" alt="April 2026 log screen: green-black background, serif title, and separate cards for condition, steps, products and notes above a magenta Save wash log button."></div></div></div>
+      <figcaption><strong>April</strong> <span>A blank form. Condition, steps, products and notes, filled in every time.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="dv"><div class="dv-body"><div class="dv-screen"><img src="images/strand/october-log.webp" width="720" height="1565" loading="lazy" decoding="async" alt="October 2026 log screen: the same green and magenta look, now asking “Ready to log your usual wash?” with a saved routine and one Log this wash button."></div></div></div>
+      <figcaption><strong>October</strong> <span>Same look, better idea. Your usual routine is already there, and one button logs it.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="dv"><div class="dv-body"><div class="dv-screen"><img src="images/strand/now-log-dark.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Current log screen: black background, date chips, a short routine card and a large chrome coin that says Tap to log."></div></div></div>
+      <figcaption><strong>Now</strong> <span>The list is gone. The coin is the only big thing on the screen.</span></figcaption>
+    </figure>
+  </div>
+  <div class="sx-wrap"><p class="sx-fine">Real builds, captured with sample data.</p></div>
+</section>
+
+<!-- 4 · BRAND AND SYSTEM -->
+<section class="sx-band sx-bone" aria-labelledby="sx-brand">
+  <div class="sx-wrap">
+    <h2 id="sx-brand">Black, chrome, rinse blue</h2>
+    <p class="sx-big">One thing on the screen gets to be loud. Everything around it stays quiet.</p>
+  </div>
+  <ul class="sx-colours" aria-label="Brand colours">
+    <li class="c-ink"><strong>Ink</strong><span>#0A0A0A</span></li>
+    <li class="c-bone"><strong>Bone</strong><span>#F2F2F0</span></li>
+    <li class="c-blue"><strong>Rinse blue</strong><span>#2F4BFF</span></li>
+    <li class="c-steel"><strong>Steel</strong><span>#8A8A86</span></li>
+    <li class="c-chrome"><strong>Chrome</strong><span>One gradient</span></li>
+  </ul>
+  <div class="sx-wrap sx-type">
+    <p class="sx-specimen" aria-hidden="true">In 2 days</p>
+    <p class="sx-type-note"><span>Barlow 300 for display</span><span class="sx-mono">Geist Mono for labels</span></p>
+  </div>
+  <div class="sx-wrap sx-rules">
+    <div><h3>Chrome is for moments</h3><p>It appears on the log coin, the saved screen and milestones. If it were on every button, the coin would stop being special.</p></div>
+    <div><h3>Blue has a contrast rule</h3><p>Rinse blue on black is 3.4:1, too low for small text. Buttons use it as a fill. Text uses a lighter blue at 6:1.</p></div>
+    <div><h3>The type scale is enforced</h3><p>Six sizes: 44, 32, 24, 16, 14 and 12. A script checks the code and fails on any size that isn't one of them.</p></div>
+  </div>
+
+  <div class="sx-lab sx-theme sx-js-only" data-theme="light" id="sxLab">
+    <div class="sx-wrap">
+      <div class="sx-lab-head">
+        <div>
+          <h3 id="labTitle">Inspect the system</h3>
+          <p>Each role has a dark and a light value, so a component never needs to know which theme it's in. Switch themes to see it.</p>
+        </div>
+        <div class="sx-seg" role="group" aria-label="System theme">
+          <button type="button" data-lab-theme="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-lab-theme="light" aria-pressed="true">Light</button>
+        </div>
+      </div>
+      <div class="sx-tabs" role="tablist" aria-labelledby="labTitle">
+        <button type="button" role="tab" id="tab-colour" aria-controls="labPanel" aria-selected="true">Colour</button>
+        <button type="button" role="tab" id="tab-type" aria-controls="labPanel" aria-selected="false" tabindex="-1">Type</button>
+        <button type="button" role="tab" id="tab-parts" aria-controls="labPanel" aria-selected="false" tabindex="-1">Components</button>
+      </div>
+      <div class="sx-lab-grid" id="labPanel" role="tabpanel" aria-labelledby="tab-colour">
+        <div class="sx-lab-list" id="labList" role="group" aria-label="Roles"></div>
+        <div class="sx-lab-main">
+          <div class="sx-stage" id="labStage"></div>
+          <div class="sx-states" id="labStates" role="group" aria-label="State"></div>
+          <dl class="sx-spec" id="labSpec"></dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · ONE TAP, DETAILS LATER -->
+<section class="sx-band sx-ink" aria-labelledby="sx-tap">
+  <div class="sx-wrap">
+    <h2 id="sx-tap">One tap, details later</h2>
+    <div class="sx-split">
+      <div class="dv sx-shot"><div class="dv-body"><div class="dv-screen"><img src="images/strand/now-saved-dark.webp" width="720" height="1566" loading="lazy" decoding="async" alt="Saved screen: a chrome coin with a tick, “7 wash days in a row”, a streak bar, and optional photo, undo and rating controls."></div></div></div>
+      <div class="sx-copy">
+        <h3>Save first, ask second</h3>
+        <p>The log is saved the moment you tap. Photo, rating and notes come after, and all of them are optional. Because saving is that easy, undo sits right there for five seconds.</p>
+        <p>My goal is a log in under 30 seconds. The beta is small, so I'm not quoting percentages, and I can't claim it's proven.</p>
+
+        <h3>The button that stopped people</h3>
+        <p>On TestFlight, new users picked optional steps and never added a product. The button that looked like the next step said “Add a product to log”. It was disabled, so it did nothing.</p>
+        <p>I cut the screen down to one question, “What did you wash with?”, and left out everything that wasn't the next step.</p>
+
+        <h3>A streak that fits wash day</h3>
+        <p>Strand used to count calendar weeks. That breaks for anyone who washes every two weeks, so the rule now follows your own gap.</p>
+      </div>
+    </div>
+    <div class="sx-streak sx-js-only" id="sxStreak">
+      <h3>Try it with your own rhythm</h3>
+      <div class="sx-dials">
+        <div class="sx-dial">
+          <span id="stGapL">You wash every</span>
+          <div class="ap-chips" role="group" aria-labelledby="stGapL" id="stGap">
+            <button type="button" class="ap-chip" data-gap="7" aria-pressed="false">7 days</button>
+            <button type="button" class="ap-chip" data-gap="10" aria-pressed="false">10 days</button>
+            <button type="button" class="ap-chip is-on" data-gap="14" aria-pressed="true">14 days</button>
+            <button type="button" class="ap-chip" data-gap="21" aria-pressed="false">21 days</button>
+          </div>
+        </div>
+        <div class="sx-dial">
+          <label for="stLate">One wash is late by <output id="stLateOut" for="stLate">0 days</output></label>
+          <input type="range" id="stLate" min="0" max="7" step="1" value="0">
+        </div>
+        <div class="sx-dial">
+          <span id="stPauseL">Six weeks in a protective style</span>
+          <button type="button" class="b-toggle" role="switch" aria-checked="false" aria-labelledby="stPauseL" id="stPause"></button>
+        </div>
+      </div>
+      <div class="sx-track-row"><div><span>Before</span> Calendar weeks</div><div class="sx-track" id="stWeeks" aria-hidden="true"></div><strong id="stWeeksN"></strong></div>
+      <div class="sx-track-row"><div><span>Now</span> Your rhythm</div><div class="sx-track" id="stRhythm" aria-hidden="true"></div><strong id="stRhythmN"></strong></div>
+      <p class="sx-streak-say" id="stSay" role="status"></p>
+      <p class="sx-fine">Six washes, oldest on the left. The usual gap is fixed here. In the app it's the average of your own gaps, leaving out any with a pause in them.</p>
+    </div>
+    <figure class="sx-rhythm">
+      <div class="sx-rhythm-row"><span>Washing every 14 days, counted by calendar week</span><ol class="is-week" aria-label="Week 1 counts, week 2 breaks the streak, and so on"><li class="on"></li><li></li><li class="on"></li><li></li><li class="on"></li><li></li><li class="on"></li><li></li></ol><strong>Streak: 1</strong></div>
+      <div class="sx-rhythm-row"><span>The same washes, counted by rhythm</span><ol class="is-gap" aria-label="Four wash days in a row"><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li></ol><strong>Streak: 4</strong></div>
+      <figcaption>A wash keeps the streak if it lands within your usual gap plus three days. Weeks in a protective style can be paused, and paused days don't count against you. The app and its reminders use the same rule.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6 · UNDER THE HOOD -->
+<section class="sx-band sx-bone" aria-labelledby="sx-hood">
+  <div class="sx-wrap">
+    <h2 id="sx-hood">Under the hood</h2>
+    <p class="sx-big">Strand is plain JavaScript with no framework, a Supabase backend, and a Capacitor shell for iOS.</p>
+
+    <div class="sx-story">
+      <div class="sx-copy">
+        <h3>Search that doesn't trust its data</h3>
+        <p>Product search uses a public barcode database. It files some real conditioners under skin care and some satin bonnets under hair care.</p>
+        <p>So Strand makes its own call. It reads the title, then the category, brand and description, and decides yes, no or unsure. An unsure barcode is still shown, marked for you to check.</p>
+        <p>The limits are real: English keywords, a brand list I keep by hand, and a free tier of 100 requests a day. This shipped after the current beta build, so testers don't have the new results screen yet.</p>
+        <details class="sx-more">
+          <summary>How the decision is made</summary>
+          <ol>
+            <li>Rule out wigs, tools, brushes, accessories and anything made for something else.</li>
+            <li>If the title names a hair product, keep it, even on the wrong shelf. Pet and car shelves are the exception.</li>
+            <li>If the title says nothing useful, trust the hair care shelf.</li>
+            <li>A known hair brand counts only with a second clue.</li>
+            <li>The description gets a say last.</li>
+            <li>Otherwise, unsure.</li>
+          </ol>
+          <p>Results are then ordered by why they were kept: exact name first, then shelf, then a hair word, then brand. The tests use real listings from the live database, plus made-up ones for the edge cases.</p>
+        </details>
+      </div>
+      <div class="sx-judgewrap">
+      <div class="sx-judge sx-js-only" id="sxJudge" role="group" aria-label="Judge the product">
+        <p class="sx-judge-top"><span>Is this hair care?</span><span id="jgCount"></span></p>
+        <h4 id="jgTitle" tabindex="-1"></h4>
+        <p class="sx-judge-shelf" id="jgShelf"></p>
+        <div class="sx-judge-out" id="jgOut" role="status"></div>
+        <div class="sx-judge-btns" id="jgBtns"></div>
+      </div>
+      <table class="sx-table">
+        <caption>Real listings, and what Strand decides</caption>
+        <thead><tr><th scope="col">Listing</th><th scope="col">Filed under</th><th scope="col">Strand</th></tr></thead>
+        <tbody>
+          <tr><td>Cantu Leave-In Conditioning Repair Hair Cream</td><td>Skin care</td><td><b class="yes">Keep</b> Title says hair</td></tr>
+          <tr><td>Curly Hair Solutions Rev Up Volumist</td><td>Hair care</td><td><b class="yes">Keep</b> Category fits</td></tr>
+          <tr><td>Hair Protecting Satin Bonnet</td><td>Hair care</td><td><b class="no">Drop</b> An accessory</td></tr>
+          <tr><td>Anti Static Dryer Ball</td><td>Laundry</td><td><b class="no">Drop</b> Nothing fits</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="sx-story">
+      <div class="sx-copy">
+        <h3>I matched the drawing, not the device</h3>
+        <p>The mockups were drawn 330px wide, so on a real iPhone everything looked smaller and more spread out. The fix was to lay every phone out at 330px and let iOS scale it up 1.22 times.</p>
+        <p>The screens matched. But a pixel was no longer a point, so tap targets and safe areas needed conversion, and every iPhone got the same layout stretched to fit.</p>
+        <p>Four days later I removed it. Strand now lays out at each phone's real width, down to 320px, and a tap target is 44px because 44px means 44 points.</p>
+        <details class="sx-more">
+          <summary>What it did to a button</summary>
+          <p>The smallest tap target was set at 36px, which came out at 44 points on one iPhone only.</p>
+          <table class="sx-table">
+            <caption>A 36px target in the 330px layout</caption>
+            <thead><tr><th scope="col">iPhone width</th><th scope="col">Scale</th><th scope="col">Real size</th></tr></thead>
+            <tbody>
+              <tr><td>375 points</td><td>1.14×</td><td>41 points, too small</td></tr>
+              <tr><td>402 points</td><td>1.22×</td><td>44 points</td></tr>
+              <tr><td>430 points</td><td>1.30×</td><td>47 points</td></tr>
+            </tbody>
+          </table>
+          <p>An audit caught it, and the first fix was more conversion code. Removing the scaling removed the need for any of it.</p>
+        </details>
+      </div>
+      <figure class="sx-widths">
+        <div class="sx-widths-row"><div class="w w1"><span>330px layout</span></div><div class="w w2"><span>Scaled to 402pt</span></div></div>
+        <div class="sx-widths-row"><div class="w w3"><span>320</span></div><div class="w w4"><span>375</span></div><div class="w w5"><span>402</span></div></div>
+        <figcaption>Top: one layout, enlarged. Bottom: each phone at its own width.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · DIRECTING AI -->
+<section class="sx-band sx-ink" aria-labelledby="sx-ai">
+  <div class="sx-wrap">
+    <h2 id="sx-ai">Directing AI</h2>
+    <p class="sx-big">I built Strand with Claude Code and Cursor. I decided what to build, what good looked like, and when it was done.</p>
+    <p class="sx-trace">Here is one change, start to finish: replacing the old fonts, colours and type.</p>
+    <ol class="sx-path">
+      <li><h3>Spec</h3><p>The approved colours, type roles and component rules went into the repo first, before any app code changed.</p><p class="sx-proof">18 files, no app changes</p></li>
+      <li><h3>Prompt</h3><p>The first of twelve. It said what to change, which checks to pass, and what to leave alone: layouts, spacing, copy and features.</p><p class="sx-proof">One job, one branch</p></li>
+      <li><h3>Pull request</h3><p>It came back with a list of choices for me to review, such as two old text sizes that don't exist in the new scale.</p><p class="sx-proof">22 files, 2 themes</p></li>
+      <li><h3>Check</h3><p>The type script passed. It was also made to fail on purpose, to prove it catches mistakes. The notes say it wasn't checked on a device.</p><p class="sx-proof">Passed, with a gap stated</p></li>
+    </ol>
+    <div class="sx-cols sx-cols3">
+      <div class="sx-copy">
+        <h3>Where it went wrong</h3>
+        <p>One pull request was merged into a branch that had itself been merged 40 seconds earlier. GitHub called it merged. The code never reached the app.</p>
+        <p>The fix was a second pull request with the same commit. The lesson was to check the app, not the status.</p>
+        <p>The 330px layout is the other kind of mistake. The prompt said to match the mockups, and it did.</p>
+      </div>
+      <div class="sx-copy">
+        <h3>What's still untested</h3>
+        <p>Pull requests list what nobody tried. The rhythm streak shipped without a test of a real reminder held back by a pause, or of VoiceOver.</p>
+        <p>More than 30 merged pull requests carry a note like that.</p>
+      </div>
+      <div class="sx-copy">
+        <h3>No AI inside the app</h3>
+        <p>AI helped me build Strand. Strand itself doesn't use any. Its insights, like how often you wash, are arithmetic on your own logs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · LEARNED + NEXT -->
+<section class="sx-band sx-bone" aria-labelledby="sx-next">
+  <div class="sx-wrap">
+    <h2 id="sx-next">What I learned</h2>
+    <p class="sx-big">When building is fast, deciding is the work. The best changes to Strand took things off the screen.</p>
+    <div class="sx-status">
+      <div><h3>In the beta</h3><p>One-tap logging with undo, routines, habits, rhythm streak with pause, progress calendar, photo journal, barcode scanning, reminders, light and dark.</p></div>
+      <div><h3>Built, in the next beta</h3><p>Better product search, clearer product categories, and sheets you can swipe away.</p></div>
+      <div><h3>Ideas, not built</h3><p>Logging by voice, side-by-side photo comparison, and insights that go beyond arithmetic.</p></div>
+    </div>
+    <div class="sx-close">
+      <img src="images/strand/coil-s-black.svg" alt="" width="96" height="96" loading="lazy">
+      <p>Strand is in public beta. Log a real wash day and tell me where it slows you down.</p>
+      <a class="sx-btn sx-btn--primary" href="https://testflight.apple.com/join/E9E2QF3u" target="_blank" rel="noopener noreferrer">Join on TestFlight <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <a href="live-transcribe.html" class="cs-next">
   <div>
@@ -294,5 +516,6 @@
 
 <script src="script.js"></script>
 <script src="redesign.js?v=6"></script>
+<script src="strand-case.js?v=3" defer></script>
 </body>
 </html>
